@@ -30,8 +30,8 @@ Below are the **Output Columns** of the model:
 | Name | Type | Direction | Description |
 |------|------|-----------|-------------|
 | score | float | high | Probability of inhibiting the hERG channel |
-| alea | float |  | Aleatory uncertainty of the prediction |
-| epis | float |  | Epistemic uncertainty of the prediction |
+| alea | float | high | Aleatory uncertainty of the prediction |
+| epis | float | high | Epistemic uncertainty of the prediction |
 
 
 ### Source and Deployment
