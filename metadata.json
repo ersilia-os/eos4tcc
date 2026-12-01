@@ -45,7 +45,7 @@
     "DockerHub": "https://hub.docker.com/r/ersiliaos/eos4tcc",
     "Docker Architecture": "AMD64",
     "Apptainer": "https://models-sif.s3.eu-north-1.amazonaws.com/eos4tcc_v2.sif",
-    "Model Size": 2.0,
+    "Model Size": 3.0,
     "Environment Size": 4065.0,
     "Image Size": 1937.8,
     "Computational Performance 1": 24.38,
