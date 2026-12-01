@@ -43,7 +43,7 @@ Below are the **Output Columns** of the model:
 - **Apptainer**: [https://models-sif.s3.eu-north-1.amazonaws.com/eos4tcc_v2.sif](https://models-sif.s3.eu-north-1.amazonaws.com/eos4tcc_v2.sif)
 
 ### Resource Consumption
-- **Model Size (Mb):** `2`
+- **Model Size (Mb):** `3`
 - **Environment Size (Mb):** `4065`
 - **Image Size (Mb):** `1937.8`
 
