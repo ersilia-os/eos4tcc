@@ -39,7 +39,7 @@
     "License": "MIT",
     "Contributor": "azycn",
     "Incorporation Date": "2022-07-25",
-    "Last Packaging Date": "2026-11-30",
+    "Last Packaging Date": "2026-12-01",
     "Release": "v2.0.0",
     "S3": "https://ersilia-models-zipped.s3.eu-central-1.amazonaws.com/eos4tcc.zip",
     "DockerHub": "https://hub.docker.com/r/ersiliaos/eos4tcc",
@@ -48,9 +48,9 @@
     "Model Size": 3.0,
     "Environment Size": 4065.0,
     "Image Size": 1937.8,
-    "Computational Performance 1": 24.38,
-    "Computational Performance 2": 14.7,
-    "Computational Performance 3": 17.96,
-    "Computational Performance 4": 63.47,
-    "Computational Performance 5": 270.1
+    "Computational Performance 1": 26.62,
+    "Computational Performance 2": 17.15,
+    "Computational Performance 3": 21.77,
+    "Computational Performance 4": 97.94,
+    "Computational Performance 5": 445.4
 }
