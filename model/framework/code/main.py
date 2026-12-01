@@ -49,7 +49,7 @@ def collate(graphs):
 
 def load_data(df, atom_featurizer, bond_featurizer):
     print("---------------- Target loading --------------------")
-    smiles_lst = df["smiles"] if "smiles" in df.columns else df["input"]
+    smiles_lst = df.iloc[:, 0]
     test_g = [smiles_to_bigraph(smi, node_featurizer=atom_featurizer, edge_featurizer=bond_featurizer) for smi in smiles_lst]
     test_data = list(test_g)
     print("---------------- Target loading complete --------------------")
@@ -129,7 +129,7 @@ def attention_visulaizer(name, df, mean_att, num_atom_list):
     c = 0
     for j, n_atoms in enumerate(num_atom_list):
         attention_coeff = mean_att[:, c:c + n_atoms]
-        smiles_lst = df["smiles"] if "smiles" in df.columns else df["input"]
+        smiles_lst = df.iloc[:, 0]
         mol = Chem.MolFromSmiles(smiles_lst.iloc[j])
         new_order = rdmolfiles.CanonicalRankAtoms(mol)
         mol = rdmolops.RenumberAtoms(mol, new_order)
