@@ -1,0 +1,85 @@
+{
+  "eos_id": "eos4tcc",
+  "slug": "bayesherg",
+  "task": "Annotation",
+  "subtask": "Activity prediction",
+  "status": "partial",
+  "caveat": "The released weights were most likely trained on all 14,322 compounds, including the paper's validation and test sets, so those sets cannot be used to evaluate this model. alea and epis are uncertainties of the score and have no labels of their own.",
+  "licence_note": "The authors compiled the labels from ChEMBL (CC BY-SA 3.0), BindingDB (CC BY 4.0, https://www.bindingdb.org/rwd/bind/info.jsp), PubChem and four literature sources; no terms were found for the last two groups, hence NOASSERTION. The MIT licence of the repository covers the code. The authors' CC BY-NC-SA 4.0 terms cover the weights and compounds found with the model, and do not mention the training data.",
+  "label_origin": "measured",
+  "negatives": "measured",
+  "training_subset": "full",
+  "data_match": "exact",
+  "approvals": [
+    {
+      "gate": "data",
+      "decision": "store all 14,322 compounds of the fine-tuning set",
+      "by": "arnaucoma24",
+      "date": "2026-12-23",
+      "note": "the released weights were most likely trained on all of them"
+    }
+  ],
+  "endpoints": [
+    {
+      "name": "score",
+      "status": "extracted",
+      "file": "data/score.csv",
+      "n_rows": 14322,
+      "n_positives": 8488,
+      "label_type": "binarised",
+      "label_rule": "1 (blocker): IC50 <= 10 uM (pIC50 >= 5) on the hERG channel; 0: IC50 > 10 uM",
+      "cut_chosen_by": "authors",
+      "n_excluded": 0,
+      "n_dropped": 0,
+      "n_unparseable_smiles": 0,
+      "source": "https://github.com/GIST-CSBL/BayeshERG/tree/3d915a0baa92b1ae20a60d7d78e0d0f68473fe43/data/Finetuning",
+      "source_key": "training.csv, val_all.csv and test_all.csv, column label",
+      "dataset_url": "https://doi.org/10.1093/bib/bbac211",
+      "data_license": "CC-BY-SA-3.0 AND CC-BY-4.0 AND NOASSERTION",
+      "data_license_source": "https://chembl.gitbook.io/chembl-interface-documentation/about",
+      "data_license_basis": "database-terms",
+      "confidence": "medium",
+      "evidence": "The authors' code sets the number of training data to 14,322. The released weights score AUROC 0.95 on test_all, against about 0.83 in Figure 2 of the paper for models that did not see it. The three files add up to the totals in Table 1 of the paper.",
+      "note": "The paper describes a scaffold split of 11,457 training, 1,432 validation and 1,433 test compounds, in that order in the file. The authors standardised the SMILES, averaged repeated measurements and removed inconsistent ones. 33 rows repeat an earlier structure written differently; two of them, nicotine and a chromanol sulfonamide, have both labels. 111 SMILES have a charged nitrogen without its hydrogens."
+    },
+    {
+      "name": "alea",
+      "status": "auxiliary",
+      "file": "data/score.csv",
+      "reason_code": "uncertainty",
+      "reason": "Aleatoric uncertainty, computed from repeated predictions of the score",
+      "data_license": "CC-BY-SA-3.0 AND CC-BY-4.0 AND NOASSERTION",
+      "data_license_source": "https://chembl.gitbook.io/chembl-interface-documentation/about",
+      "data_license_basis": "database-terms"
+    },
+    {
+      "name": "epis",
+      "status": "auxiliary",
+      "file": "data/score.csv",
+      "reason_code": "uncertainty",
+      "reason": "Epistemic uncertainty, computed from repeated predictions of the score",
+      "data_license": "CC-BY-SA-3.0 AND CC-BY-4.0 AND NOASSERTION",
+      "data_license_source": "https://chembl.gitbook.io/chembl-interface-documentation/about",
+      "data_license_basis": "database-terms"
+    }
+  ],
+  "libraries": [
+    {
+      "name": "pretraining",
+      "status": "pointer",
+      "dataset_role": "supervised-pretraining",
+      "dataset": "hERGCentral (Du et al. 2011), MLSMR compounds, percent inhibition at 10 uM, as filtered by the BayeshERG authors",
+      "dataset_url": "https://github.com/GIST-CSBL/BayeshERG/tree/24cbfdee14921c4b6141575554c61d063e40e36a/data/Pretraining",
+      "reason_code": "public_dataset",
+      "reason": "Public in the authors' repository (304,045 rows, 19 MB), so it is linked, not copied",
+      "label_origin": "measured",
+      "negatives": "none",
+      "training_subset": "none",
+      "data_match": "none",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "unrecorded",
+      "confidence": "high",
+      "note": "273,640 training and 30,405 validation compounds. More negative values mean stronger inhibition. The original dataset is described in https://doi.org/10.1089/adt.2011.0425."
+    }
+  ]
+}
