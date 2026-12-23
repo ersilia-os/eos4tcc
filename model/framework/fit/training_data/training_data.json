@@ -33,11 +33,11 @@
       "n_dropped": 0,
       "n_unparseable_smiles": 0,
       "source": "https://github.com/GIST-CSBL/BayeshERG/tree/3d915a0baa92b1ae20a60d7d78e0d0f68473fe43/data/Finetuning",
-      "source_key": "training.csv, val_all.csv and test_all.csv, column label",
+      "source_key": "training.csv, val_all.csv and test_all.csv joined in this order; columns smiles and label",
       "dataset_url": "https://doi.org/10.1093/bib/bbac211",
-      "data_license": "CC-BY-SA-3.0 AND CC-BY-4.0 AND NOASSERTION",
+      "data_license": "CC-BY-SA-3.0 AND NOASSERTION",
       "data_license_source": "https://chembl.gitbook.io/chembl-interface-documentation/about",
-      "data_license_basis": "database-terms",
+      "data_license_basis": "paper-license",
       "confidence": "medium",
       "evidence": "The authors' code sets the number of training data to 14,322. The released weights score AUROC 0.95 on test_all, against about 0.83 in Figure 2 of the paper for models that did not see it. The three files add up to the totals in Table 1 of the paper.",
       "note": "The paper describes a scaffold split of 11,457 training, 1,432 validation and 1,433 test compounds, in that order in the file. The authors standardised the SMILES, averaged repeated measurements and removed inconsistent ones. 33 rows repeat an earlier structure written differently; two of them, nicotine and a chromanol sulfonamide, have both labels. 111 SMILES have a charged nitrogen without its hydrogens."
@@ -48,9 +48,9 @@
       "file": "data/score.csv",
       "reason_code": "uncertainty",
       "reason": "Aleatoric uncertainty, computed from repeated predictions of the score",
-      "data_license": "CC-BY-SA-3.0 AND CC-BY-4.0 AND NOASSERTION",
+      "data_license": "CC-BY-SA-3.0 AND NOASSERTION",
       "data_license_source": "https://chembl.gitbook.io/chembl-interface-documentation/about",
-      "data_license_basis": "database-terms"
+      "data_license_basis": "paper-license"
     },
     {
       "name": "epis",
@@ -58,9 +58,9 @@
       "file": "data/score.csv",
       "reason_code": "uncertainty",
       "reason": "Epistemic uncertainty, computed from repeated predictions of the score",
-      "data_license": "CC-BY-SA-3.0 AND CC-BY-4.0 AND NOASSERTION",
+      "data_license": "CC-BY-SA-3.0 AND NOASSERTION",
       "data_license_source": "https://chembl.gitbook.io/chembl-interface-documentation/about",
-      "data_license_basis": "database-terms"
+      "data_license_basis": "paper-license"
     }
   ],
   "libraries": [
@@ -70,7 +70,7 @@
       "dataset_role": "supervised-pretraining",
       "dataset": "hERGCentral (Du et al. 2011), MLSMR compounds, percent inhibition at 10 uM, as filtered by the BayeshERG authors",
       "dataset_url": "https://github.com/GIST-CSBL/BayeshERG/tree/24cbfdee14921c4b6141575554c61d063e40e36a/data/Pretraining",
-      "reason_code": "public_dataset",
+      "reason_code": "not_yet_stored",
       "reason": "Public in the authors' repository (304,045 rows, 19 MB), so it is linked, not copied",
       "label_origin": "measured",
       "negatives": "none",
