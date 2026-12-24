@@ -70,7 +70,7 @@
       "dataset_role": "supervised-pretraining",
       "dataset": "hERGCentral (Du et al. 2011), MLSMR compounds, percent inhibition at 10 uM, as filtered by the BayeshERG authors",
       "dataset_url": "https://github.com/GIST-CSBL/BayeshERG/tree/24cbfdee14921c4b6141575554c61d063e40e36a/data/Pretraining",
-      "reason_code": "not_yet_stored",
+      "reason_code": "public_dataset",
       "reason": "Public in the authors' repository (304,045 rows, 19 MB), so it is linked, not copied",
       "label_origin": "measured",
       "negatives": "none",
